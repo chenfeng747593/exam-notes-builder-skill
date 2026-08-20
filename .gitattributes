@@ -1,0 +1,15 @@
+* text=auto
+
+*.md text eol=lf
+*.py text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+
+*.pdf binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+
+# Preserve upstream-generated files without applying repository whitespace rules.
+renderer/vendor/katex/** -whitespace

@@ -1,0 +1,31 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Generated exam-note outputs and caches
+.build/
+.cache/
+dist/
+build/
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# JavaScript tooling (not required by the bundled renderer)
+node_modules/
+.next/
+
+# Logs, temporary files, editors, and operating systems
+*.log
+*.tmp
+*.bak
+*.old
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

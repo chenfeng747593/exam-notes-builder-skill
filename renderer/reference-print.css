@@ -1,0 +1,148 @@
+/* Exam Notes Builder — Fixed Print CSS */
+/* Based on STYLE_GUIDE.md, LAYOUT_SPEC.md, reference-excerpts.md */
+
+@page {
+  size: A4;
+  margin: 1.6cm 1.8cm;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: SimSun, "Noto Serif CJK SC", serif;
+  font-size: 11pt;
+  line-height: 1.7;
+  color: #222;
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+/* ── Headings ── */
+h1 {
+  font-family: SimHei, "Microsoft YaHei", sans-serif;
+  font-size: 20pt;
+  color: #003366;
+  border-bottom: 2px solid #003366;
+  padding-bottom: 6px;
+  margin: 1.2cm 0 0.4cm 0;
+  page-break-before: always;
+  page-break-after: avoid;
+}
+h1:first-of-type {
+  page-break-before: avoid;
+  font-size: 22pt;
+  text-align: center;
+  border-bottom: none;
+}
+h2 {
+  font-family: SimHei, "Microsoft YaHei", sans-serif;
+  font-size: 15pt;
+  color: #005599;
+  border-left: 5px solid #005599;
+  padding-left: 10px;
+  margin: 0.6cm 0 0.3cm 0;
+  page-break-after: avoid;
+}
+h3 {
+  font-family: SimHei, "Microsoft YaHei", sans-serif;
+  font-size: 13pt;
+  color: #333;
+  margin: 0.4cm 0 0.2cm 0;
+  page-break-after: avoid;
+}
+h4 {
+  font-family: SimHei, "Microsoft YaHei", sans-serif;
+  font-size: 11pt;
+  color: #fff;
+  background: #003366;
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 3px;
+  margin: 0.3cm 0 0.15cm 0;
+  page-break-after: avoid;
+}
+
+/* ── Body ── */
+p { margin: 0.15cm 0; text-align: justify; }
+strong { color: #1a1a1a; }
+
+/* ── Blockquote ── */
+blockquote {
+  background: #e8eaf6;
+  border-left: 4px solid #3f51b5;
+  padding: 8px 14px;
+  margin: 0.2cm 0;
+  border-radius: 0 4px 4px 0;
+}
+blockquote p { margin: 0; font-style: italic; }
+
+/* ── Tables ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  margin: 0.2cm 0;
+}
+thead { display: table-header-group; }
+thead th {
+  background: #003366;
+  color: #fff;
+  padding: 6px 8px;
+  text-align: left;
+  font-family: SimHei, "Microsoft YaHei", sans-serif;
+  font-size: 9pt;
+}
+tbody td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #e0e0e0;
+}
+tbody tr:nth-child(even) { background: #f8f9fa; }
+tr, figure { break-inside: avoid; page-break-inside: avoid; }
+
+/* ── Math (KaTeX) ── */
+.katex { font-size: 1.05em; }
+.katex-display {
+  margin: 0.3cm 0;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.math-display, .math.display {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* ── Images & Mermaid ── */
+img, svg { max-width: 100%; height: auto; }
+figure { text-align: center; margin: 0.3cm 0; }
+figcaption { font-size: 9pt; color: #666; }
+
+/* ── Lists ── */
+ul, ol { margin: 0.1cm 0; padding-left: 1.8em; }
+li { margin: 2px 0; }
+
+/* ── Horizontal Rule ── */
+hr { border: none; border-top: 1px dashed #ccc; margin: 0.3cm 0; }
+
+/* ── Code ── */
+code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f4f4f4; padding: 1px 4px; border-radius: 2px; }
+pre { background: #f8f8f8; border: 1px solid #e0e0e0; padding: 10px; overflow-x: auto; font-size: 9pt; line-height: 1.4; }
+pre code { background: none; padding: 0; }
+
+/* ── TOC ── */
+#TOC { font-size: 10pt; }
+#TOC ul { list-style: none; padding: 0; }
+#TOC li { padding: 2px 0; }
+#TOC a { color: #003366; text-decoration: none; }
+
+/* ── Print ── */
+@media print {
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  h1 { page-break-before: always; }
+  h1:first-of-type { page-break-before: avoid; }
+  h2, h3, h4 { page-break-after: avoid; }
+  p, li, blockquote { page-break-inside: avoid; }
+  .katex-display { page-break-inside: avoid; }
+}
